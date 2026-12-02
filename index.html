@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMPCC 4K Contrôle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3d4b5c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -314,6 +318,7 @@ const wbNow=()=>cmd.wb(+$('sK').value,+$('sT').value);
 throttled($('sK'),()=>$('vK').textContent=$('sK').value+' K',wbNow,150);
 throttled($('sT'),()=>$('vT').textContent=$('sT').value,wbNow,150);
 
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!navigator.bluetooth)msg("Web Bluetooth n'est pas disponible ici. Ouvrez cette page dans Chrome sur votre Galaxy ou votre ordinateur.");
 }
 </script>
